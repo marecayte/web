@@ -19,7 +19,24 @@
 <meta name="robots" content="noimageindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#161514">
-<script>document.documentElement.dataset.theme="dark";try{var _t=localStorage.getItem("tema");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
+<script>
+/* Escala de grises: v de 0 (blanco) a 100 (negro). El texto cambia de claro a oscuro en el punto donde mejor se lee. */
+(function(){var h=document.documentElement,T0=.585;
+function mx(a,b,t){return a.map(function(c,i){return Math.round(c+(b[i]-c)*t)})}
+function hx(a){return'#'+a.map(function(c){return('0'+c.toString(16)).slice(-2)}).join('')}
+window.__gris=function(v){v=Math.max(0,Math.min(100,+v||0));var t=v/100,oscuro=t>=T0,k=Math.min(1,Math.abs(t-T0)/.2);
+var fondo=mx([255,255,255],[22,21,19],t),
+texto=oscuro?mx([255,255,255],[236,232,222],k):mx([0,0,0],[37,37,37],k),
+sec=mx(texto,oscuro?[210,191,176]:[64,39,42],k),
+tenue=mx(texto,oscuro?[163,158,148]:[107,103,96],k),
+linea=mx(fondo,texto,.12),s=h.style;
+s.setProperty('--fondo',hx(fondo));s.setProperty('--texto',hx(texto));s.setProperty('--sec',hx(sec));s.setProperty('--tenue',hx(tenue));s.setProperty('--linea',hx(linea));s.setProperty('--grano',oscuro?'.07':'.06');
+h.dataset.theme=oscuro?'dark':'light';h.dataset.gris=v;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',hx(fondo));
+try{localStorage.setItem('gris',v)}catch(e){}};
+var v=0;try{var g=localStorage.getItem('gris');if(g!==null&&g!=='')v=+g}catch(e){}
+window.__gris(v)})();
+</script>
 <title>Agustina Recayte — Artista visual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +147,13 @@ button.principal{background:none;border:0;cursor:pointer;text-align:left}
 .opciones{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
 .idioma:hover{border-color:var(--texto)}
 .tema{position:relative;width:2.5rem;padding:0;align-self:stretch}
+.gris{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:0;width:5rem;height:1.6rem;cursor:pointer;color:inherit;align-self:center;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
+.gris::-webkit-slider-runnable-track{height:1px;background:currentColor;background:color-mix(in srgb,currentColor 35%,transparent);border:0}
+.gris::-moz-range-track{height:1px;background:currentColor;background:color-mix(in srgb,currentColor 35%,transparent);border:0}
+.gris::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:.9rem;height:.9rem;border-radius:50%;background:currentColor;border:0;margin-top:calc(-.45rem + .5px)}
+.gris::-moz-range-thumb{width:.9rem;height:.9rem;border-radius:50%;background:currentColor;border:0}
+.gris:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.opc-esq .gris{width:4.6rem}
 :root{--sol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3C/svg%3E");--luna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.7' fill='%23000'/%3E%3C/svg%3E")}
 .tema::before,.tema::after,.sw-nj::before,.sw-nj::after{content:"";position:absolute;top:50%;left:.32rem;width:.8rem;height:.8rem;margin-top:-.4rem;background:var(--texto);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;transition:transform .3s,opacity .25s}
 .tema::after,.sw-nj::after{--ico:var(--sol)}
@@ -421,6 +445,26 @@ html[data-theme="dark"] .humo-ez{--hc:236,232,222}
 .lista li.par>span{display:block;padding:.5rem 0 .1rem;font:350 .88rem/1.45 var(--f-cuerpo);color:var(--texto)}
 .lista li.par ul{padding-left:.9rem}
 .lista li.par:has(a[aria-current="page"])>span{font-weight:550}
+/* Menú en celular: mismo tamaño para todos los ítems y ENG + deslizador al pie, discretos */
+@media (max-width:900px){
+.lateral.abierto .par-t,.lateral.abierto .lista li.par>span{font-size:1rem;padding:.5rem 0}
+.lateral.abierto .panel>nav{order:1}
+.lateral.abierto .panel>.aparte{order:2}
+.lateral.abierto .panel>.opciones{order:3;flex:none;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:.2rem 0 0;padding-top:.9rem;border-top:1px solid var(--linea)}
+.lateral.abierto .opciones .idioma:not(.tema){border:0;border-radius:0;padding:.5rem 0;font-size:.72rem;letter-spacing:.12em;color:var(--tenue)}
+.lateral.abierto .opciones .idioma:not(.tema):hover{color:var(--texto)}
+.lateral.abierto .opciones .gris{width:4rem}
+}
+/* Escritorio: ENG + deslizador al pie del menú lateral, discretos (reemplaza la esquina superior derecha) */
+@media (min-width:901px){
+body .opc-esq{display:none}
+.lateral .panel>nav{order:1}
+.lateral .panel>.aparte{order:2}
+.lateral .panel>.opciones{order:3;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:.9rem 0 0;padding-top:.8rem;border-top:1px solid var(--linea)}
+.lateral .opciones .idioma:not(.tema){border:0;border-radius:0;padding:.2rem 0;font-size:.72rem;letter-spacing:.12em;color:var(--tenue)}
+.lateral .opciones .idioma:not(.tema):hover{color:var(--texto)}
+.lateral .opciones .gris{width:4rem}
+}
 </style>
 <noscript><style>
 .vista{display:none}
@@ -432,7 +476,7 @@ main:has(.vista :target) #inicio{display:none}
 .lista{grid-template-rows:1fr}.lista-in{visibility:visible}
 .par-sub{grid-template-rows:1fr}.par-in{visibility:visible}.par-b{display:none}
 .principal[aria-expanded]::after{display:none}
-.idioma,.tema,.menu-btn{display:none}
+.idioma,.tema,.gris,.menu-btn{display:none}
 .sw-nj{display:block;position:relative;flex:0 0 auto;width:2.5rem;height:1.55rem;border:1px solid var(--linea);border-radius:99px;cursor:pointer}
 :root:has(#tema-nj:checked) .sw-nj::after{opacity:0;transform:translateX(1.04rem) scale(.6)}
 :root:has(#tema-nj:checked) .sw-nj::before{opacity:1;transform:translateX(1.04rem)}
@@ -515,11 +559,11 @@ body:has(#contacto:target) .lateral a[href="#contacto"],body:has(#contacto :targ
 <a class="principal" href="#contacto" data-en="Contact">Contacto</a>
 
 </nav>
-<div class="opciones"><label for="tema-nj" class="sw-nj sw-d" title="Modo oscuro" aria-label="Modo oscuro"></label><button type="button" class="idioma" aria-label="Español / English">ENG</button><button type="button" class="idioma tema" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Modo oscuro"></button></div>
+<div class="opciones"><label for="tema-nj" class="sw-nj sw-d" title="Modo oscuro" aria-label="Modo oscuro"></label><button type="button" class="idioma" aria-label="Español / English">ENG</button><input type="range" class="gris" min="0" max="100" step="1" value="0" aria-label="Del blanco al negro" title="Del blanco al negro"></div>
 <div class="aparte"><a class="principal ts-nav" href="#taller-secreto" aria-label="Taller Secreto"><img class="lg-n " src="img/logos/logo-03-negro.webp" width="600" height="186" alt="Taller Secreto"><img loading="lazy" decoding="async" class="lg-b " src="img/logos/logo-03-claro.webp" width="600" height="186" alt="" aria-hidden="true"></a></div>
 </div>
 </aside>
-<div class="opc-esq"><button type="button" class="idioma" aria-label="Español / English">ENG</button><button type="button" class="idioma tema" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Modo oscuro"></button></div>
+<div class="opc-esq"><button type="button" class="idioma" aria-label="Español / English">ENG</button><input type="range" class="gris" min="0" max="100" step="1" value="0" aria-label="Del blanco al negro" title="Del blanco al negro"></div>
 <main>
 <div class="vista" id="inicio">
 <img class="portada" src="img/rastros/humo-2021-1500.webp" srcset="img/rastros/humo-2021-800.webp 800w, img/rastros/humo-2021-1200.webp 1200w, img/rastros/humo-2021-1500.webp 1500w, img/rastros/humo-2021-full.webp 2576w" sizes="(min-width:901px) 78vw, (orientation:portrait) 260vw, 100vw" width="2576" height="1942" fetchpriority="high" decoding="async" alt="" role="img" aria-label="Dibujo en carbón: obra de portada" data-en-label="Charcoal drawing: cover work">
@@ -951,9 +995,9 @@ body:has(#contacto:target) .lateral a[href="#contacto"],body:has(#contacto :targ
 <script>
 (function(){
 var h=document.documentElement;
-var bis=document.querySelectorAll('.idioma:not(.tema)'),bts=document.querySelectorAll('.tema');
-function etqTema(){var o=h.dataset.theme==='dark',t=h.dataset.idioma==='en'?'Dark mode':'Modo oscuro';bts.forEach(function(bt){bt.setAttribute('aria-checked',o?'true':'false');bt.setAttribute('aria-label',t);bt.title=t})}
-bts.forEach(function(bt){bt.addEventListener('click',function(){h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',h.dataset.theme)}catch(e){}etqTema()})});
+var bis=document.querySelectorAll('.idioma:not(.tema)'),bts=document.querySelectorAll('.gris');
+function etqTema(){var t=h.dataset.idioma==='en'?'White to black':'Del blanco al negro';bts.forEach(function(bt){bt.setAttribute('aria-label',t);bt.title=t})}
+bts.forEach(function(bt){bt.value=h.dataset.gris||0;bt.addEventListener('input',function(){window.__gris(bt.value);bts.forEach(function(o){o.value=bt.value})})});
 var UI={'Ampliar imagen':'Enlarge image','Imagen ampliada':'Enlarged image','Cerrar':'Close','Anterior':'Previous','Siguiente':'Next','Abrir menú':'Open menu','Cerrar menú':'Close menu','Principal':'Main'};
 function aplicar(l){
   var en=l==='en';

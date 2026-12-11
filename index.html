@@ -559,11 +559,11 @@ body:has(#contacto:target) .lateral a[href="#contacto"],body:has(#contacto :targ
 <a class="principal" href="#contacto" data-en="Contact">Contacto</a>
 
 </nav>
-<div class="opciones"><label for="tema-nj" class="sw-nj sw-d" title="Modo oscuro" aria-label="Modo oscuro"></label><button type="button" class="idioma" aria-label="Español / English">ENG</button><input type="range" class="gris" min="0" max="100" step="1" value="0" aria-label="Del blanco al negro" title="Del blanco al negro"></div>
+<div class="opciones"><label for="tema-nj" class="sw-nj sw-d" title="Modo oscuro" aria-label="Modo oscuro"></label><input type="range" class="gris" min="0" max="100" step="1" value="0" aria-label="Del blanco al negro" title="Del blanco al negro"></div>
 <div class="aparte"><a class="principal ts-nav" href="#taller-secreto" aria-label="Taller Secreto"><img class="lg-n " src="img/logos/logo-03-negro.webp" width="600" height="186" alt="Taller Secreto"><img loading="lazy" decoding="async" class="lg-b " src="img/logos/logo-03-claro.webp" width="600" height="186" alt="" aria-hidden="true"></a></div>
 </div>
 </aside>
-<div class="opc-esq"><button type="button" class="idioma" aria-label="Español / English">ENG</button><input type="range" class="gris" min="0" max="100" step="1" value="0" aria-label="Del blanco al negro" title="Del blanco al negro"></div>
+<div class="opc-esq"><input type="range" class="gris" min="0" max="100" step="1" value="0" aria-label="Del blanco al negro" title="Del blanco al negro"></div>
 <main>
 <div class="vista" id="inicio">
 <img class="portada" src="img/rastros/humo-2021-1500.webp" srcset="img/rastros/humo-2021-800.webp 800w, img/rastros/humo-2021-1200.webp 1200w, img/rastros/humo-2021-1500.webp 1500w, img/rastros/humo-2021-full.webp 2576w" sizes="(min-width:901px) 78vw, (orientation:portrait) 260vw, 100vw" width="2576" height="1942" fetchpriority="high" decoding="async" alt="" role="img" aria-label="Dibujo en carbón: obra de portada" data-en-label="Charcoal drawing: cover work">
@@ -1023,7 +1023,7 @@ function aplicar(l){
   if(window.__etqIm)window.__etqIm();if(window.__etqSw)window.__etqSw();
   try{localStorage.setItem('idioma',l)}catch(e){}
 }
-var g='es';try{g=localStorage.getItem('idioma')||'es'}catch(e){}
+var g='es';try{localStorage.removeItem('idioma')}catch(e){}
 aplicar(g);
 bis.forEach(function(bi){bi.addEventListener('click',function(){aplicar(h.dataset.idioma==='en'?'es':'en')})});
 

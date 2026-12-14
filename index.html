@@ -1139,8 +1139,9 @@ function humo(){
 }
 /* Protección básica de imágenes: bloquea clic derecho y arrastre sobre las fotos */
 var IMG='img,.im,.lb-img,.lb-poli,.lbn-poli,.lbn-img,.ts-img,.portada,.video-poster,figure';
-document.addEventListener('contextmenu',function(ev){var t=ev.target;if(t&&t.closest&&t.closest(IMG))ev.preventDefault()});
-document.addEventListener('dragstart',function(ev){var t=ev.target;if(t&&t.closest&&t.closest(IMG))ev.preventDefault()});
+var TXT='figcaption,.ficha,.lb-cap,.lbn-cap,.lb-t,.lb-d';
+document.addEventListener('contextmenu',function(ev){var t=ev.target;if(t&&t.closest&&!t.closest(TXT)&&t.closest(IMG))ev.preventDefault()});
+document.addEventListener('dragstart',function(ev){var t=ev.target;if(t&&t.closest&&!t.closest(TXT)&&t.closest(IMG))ev.preventDefault()});
 try{console.log('%cAgustina Recayte','font:600 15px Georgia,serif','\nSi estás mirando el código: hola. Esta web está hecha a mano, como los dibujos.\nHay algo escondido en la página: probá escribir una palabra de la portada.')}catch(e){}
 })();
 </script>
